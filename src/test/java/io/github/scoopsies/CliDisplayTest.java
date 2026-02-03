@@ -43,4 +43,10 @@ public class CliDisplayTest {
         assertEquals("Name: Hoosier", lines[0]);
         assertEquals("PSI: 30", lines[1]);
     }
+
+    @Test
+    public void rendersString() {
+        cliDisplay.render("Message");
+        assertEquals("Message\n", out.toString());
+    }
 }

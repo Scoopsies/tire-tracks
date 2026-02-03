@@ -1,9 +1,6 @@
 package io.github.scoopsies;
 
-import java.io.PrintStream;
-
 public class CliDisplay {
-    private final PrintStream out = System.out;
 
     CliDisplay() {
 
@@ -14,18 +11,18 @@ public class CliDisplay {
         String model = car.getModel();
         int year = car.getYear();
         String displayString = year + " " + make + " " + model;
-        out.println(displayString);
+        System.out.println(displayString);
     }
 
     public void render(Tire tire) {
         String name = tire.getName();
         int pressure = tire.getPressure();
 
-        out.println("Name: " + name);
-        out.println("PSI: " + pressure);
+        System.out.println("Name: " + name);
+        System.out.println("PSI: " + pressure);
     }
 
-
-
-
+    public void render(String message) {
+        System.out.println(message);
+    }
 }
