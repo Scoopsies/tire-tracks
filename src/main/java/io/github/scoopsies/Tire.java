@@ -1,5 +1,7 @@
 package io.github.scoopsies;
 
+import java.util.Objects;
+
 public class Tire {
     private final String name;
     private int pressure;

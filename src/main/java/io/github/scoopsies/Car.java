@@ -34,4 +34,14 @@ public class Car {
     public Tire getTire(TirePosition position) {
         return tires.get(position);
     }
+
+    public void setAxle(Axle axle, Tire tire) {
+        if (axle == Axle.FRONT) {
+            setTire(TirePosition.DRIVER_FRONT, tire);
+            setTire(TirePosition.PASSENGER_FRONT, tire.copy());
+        } else {
+            setTire(TirePosition.DRIVER_REAR, tire);
+            setTire(TirePosition.PASSENGER_REAR, tire.copy());
+        }
+    }
 }

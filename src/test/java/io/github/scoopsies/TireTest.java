@@ -1,11 +1,18 @@
 package io.github.scoopsies;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TireTest {
-    String tireName = "hoosier";
-    Tire tire = new Tire("hoosier");
+    String tireName;
+    Tire tire;
+
+    @BeforeEach
+    void setUp() {
+        tireName = "hoosier";
+        tire = new Tire("hoosier");
+    }
 
     @Test
     void canCreateTire() {
@@ -21,10 +28,8 @@ public class TireTest {
 
     @Test
     void canCopy() {
-        int pressure = 100;
-        tire.setPressure(pressure);
-        Tire tireCopy = tire.copy();
-        assertEquals(tire.getName(), tireCopy.getName());
-        assertEquals(tire.getPressure(), tireCopy.getPressure());
+        tire.setPressure(100);
+        Tire copy = tire.copy();
+        TireAssertions.isCopyOf(tire, copy);
     }
 }
