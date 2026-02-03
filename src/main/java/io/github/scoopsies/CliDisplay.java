@@ -17,6 +17,14 @@ public class CliDisplay {
         out.println(displayString);
     }
 
+    public void render(Tire tire) {
+        String name = tire.getName();
+        int pressure = tire.getPressure();
+
+        out.println("Name: " + name);
+        out.println("PSI: " + pressure);
+    }
+
 
 
 
