@@ -1,9 +1,13 @@
 package io.github.scoopsies;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public class Car {
-    private int year;
-    private String make;
-    private String model;
+    private final int year;
+    private final String make;
+    private final String model;
+    private final Map<TirePosition, Tire> tires = new EnumMap<>(TirePosition.class);
 
     public Car(String make, String model, int year) {
         this.make = make;
@@ -21,5 +25,13 @@ public class Car {
 
     public int getYear() {
         return year;
+    }
+
+    public void setTire(TirePosition position, Tire tire) {
+        tires.put(position, tire);
+    }
+
+    public Tire getTire(TirePosition position) {
+        return tires.get(position);
     }
 }
