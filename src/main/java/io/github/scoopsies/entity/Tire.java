@@ -1,4 +1,4 @@
-package io.github.scoopsies;
+package io.github.scoopsies.entity;
 
 public class Tire {
     private final String name;
@@ -19,7 +19,6 @@ public class Tire {
     public int getPressure() {
         return pressure;
     }
-
 
     public Tire copy() {
         Tire copy = new Tire(this.name);

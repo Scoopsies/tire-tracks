@@ -1,9 +1,11 @@
-package io.github.scoopsies;
+package io.github.scoopsies.adapter.presenter;
+
+import io.github.scoopsies.entity.Car;
+import io.github.scoopsies.entity.Tire;
 
 public class CliDisplay {
 
-    CliDisplay() {
-
+    public CliDisplay() {
     }
 
     public void render(Car car) {

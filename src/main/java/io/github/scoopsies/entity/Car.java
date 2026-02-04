@@ -1,18 +1,29 @@
-package io.github.scoopsies;
+package io.github.scoopsies.entity;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.UUID;
 
 public class Car {
+    private final UUID id;
     private final int year;
     private final String make;
     private final String model;
     private final Map<TirePosition, Tire> tires = new EnumMap<>(TirePosition.class);
 
     public Car(String make, String model, int year) {
+        this(null, make, model, year);
+    }
+
+    public Car(UUID id, String make, String model, int year) {
+        this.id = id;
         this.make = make;
         this.model = model;
         this.year = year;
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     public String getMake() {

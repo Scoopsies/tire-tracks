@@ -1,13 +1,15 @@
-package io.github.scoopsies;
+package io.github.scoopsies.adapter.presenter;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import io.github.scoopsies.entity.Car;
+import io.github.scoopsies.entity.Tire;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class CliDisplayTest {
     private ByteArrayOutputStream out;

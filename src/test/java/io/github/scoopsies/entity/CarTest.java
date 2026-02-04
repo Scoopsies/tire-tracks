@@ -1,5 +1,6 @@
-package io.github.scoopsies;
+package io.github.scoopsies.entity;
 
+import io.github.scoopsies.TireAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

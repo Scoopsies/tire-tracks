@@ -1,4 +1,4 @@
-package io.github.scoopsies;
+package io.github.scoopsies.entity;
 
 public enum TirePosition {
     DRIVER_FRONT,

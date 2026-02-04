@@ -1,5 +1,7 @@
 package io.github.scoopsies;
 
+import io.github.scoopsies.entity.Tire;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 
