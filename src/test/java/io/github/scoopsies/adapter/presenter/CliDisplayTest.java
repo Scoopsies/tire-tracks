@@ -1,6 +1,7 @@
 package io.github.scoopsies.adapter.presenter;
 
 import io.github.scoopsies.entity.Car;
+import io.github.scoopsies.entity.MountedTire;
 import io.github.scoopsies.entity.Tire;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -8,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -38,12 +40,21 @@ public class CliDisplayTest {
 
     @Test
     public void rendersTireToConsole() {
-        Tire tire = new Tire("Hoosier");
-        tire.setPressure(30);
+        Tire tire = new Tire(UUID.randomUUID(), "Hoosier R7", 5);
         cliDisplay.render(tire);
         String[] lines = out.toString().split("\n");
-        assertEquals("Name: Hoosier", lines[0]);
-        assertEquals("PSI: 30", lines[1]);
+        assertEquals("Compound: Hoosier R7", lines[0]);
+        assertEquals("Sessions: 5", lines[1]);
+    }
+
+    @Test
+    public void rendersMountedTireToConsole() {
+        Tire tire = new Tire(UUID.randomUUID(), "Hoosier R7", 0);
+        MountedTire mounted = new MountedTire(tire, 28);
+        cliDisplay.render(mounted);
+        String[] lines = out.toString().split("\n");
+        assertEquals("Compound: Hoosier R7", lines[0]);
+        assertEquals("Cold PSI: 28", lines[1]);
     }
 
     @Test

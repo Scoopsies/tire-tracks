@@ -1,6 +1,7 @@
 package io.github.scoopsies.adapter.presenter;
 
 import io.github.scoopsies.entity.Car;
+import io.github.scoopsies.entity.MountedTire;
 import io.github.scoopsies.entity.Tire;
 
 public class CliDisplay {
@@ -17,11 +18,13 @@ public class CliDisplay {
     }
 
     public void render(Tire tire) {
-        String name = tire.getName();
-        int pressure = tire.getPressure();
+        System.out.println("Compound: " + tire.getCompound());
+        System.out.println("Sessions: " + tire.getSessionsUsed());
+    }
 
-        System.out.println("Name: " + name);
-        System.out.println("PSI: " + pressure);
+    public void render(MountedTire mountedTire) {
+        System.out.println("Compound: " + mountedTire.getTire().getCompound());
+        System.out.println("Cold PSI: " + mountedTire.getColdPressure());
     }
 
     public void render(String message) {

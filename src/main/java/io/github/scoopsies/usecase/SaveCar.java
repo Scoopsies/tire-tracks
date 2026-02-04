@@ -3,10 +3,10 @@ package io.github.scoopsies.usecase;
 import io.github.scoopsies.entity.Car;
 import io.github.scoopsies.usecase.port.CarRepository;
 
-public class SaveCarConfiguration {
+public class SaveCar {
     private final CarRepository carRepository;
 
-    public SaveCarConfiguration(CarRepository carRepository) {
+    public SaveCar(CarRepository carRepository) {
         this.carRepository = carRepository;
     }
 

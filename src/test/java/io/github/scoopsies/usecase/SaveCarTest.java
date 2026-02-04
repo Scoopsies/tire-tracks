@@ -7,12 +7,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class SaveCarConfigurationTest {
+public class SaveCarTest {
 
     @Test
-    void savesCarConfiguration() {
+    void savesCarWithNoTires() {
         CarRepository repo = new InMemoryCarRepository();
-        SaveCarConfiguration useCase = new SaveCarConfiguration(repo);
+        SaveCar useCase = new SaveCar(repo);
 
         Car saved = useCase.execute(new SaveCarRequest("Mazda", "Miata", 2003));
 

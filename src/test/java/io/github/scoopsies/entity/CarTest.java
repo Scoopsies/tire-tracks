@@ -1,9 +1,10 @@
 package io.github.scoopsies.entity;
 
-import io.github.scoopsies.TireAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.UUID;
 
 public class CarTest {
     String make;
@@ -18,7 +19,7 @@ public class CarTest {
         model = "Miata";
         year = 2003;
         car = new Car(make, model, year);
-        tire = new Tire("Hoosier");
+        tire = new Tire(UUID.randomUUID(), "Hoosier R7", 0);
     }
 
     @Test
@@ -29,31 +30,53 @@ public class CarTest {
     }
 
     @Test
-    public void getTireReturnsNullOnUnsetTire() {
-        assertNull(car.getTire(TirePosition.DRIVER_FRONT));
+    public void getMountedTireReturnsNullWhenNoTireMounted() {
+        assertNull(car.getMountedTire(TirePosition.DRIVER_FRONT));
     }
 
     @Test
-    public void canSetTire() {
-        car.setTire(TirePosition.DRIVER_FRONT, tire);
-        assertEquals(tire, car.getTire(TirePosition.DRIVER_FRONT));
+    public void canMountTire() {
+        car.mountTire(TirePosition.DRIVER_FRONT, tire, 28);
+
+        MountedTire mounted = car.getMountedTire(TirePosition.DRIVER_FRONT);
+        assertNotNull(mounted);
+        assertEquals(tire, mounted.getTire());
+        assertEquals(28, mounted.getColdPressure());
     }
 
     @Test
-    public void canSetFrontAxle() {
-        tire.setPressure(25);
-        car.setAxle(Axle.FRONT, tire);
-        assertSame(tire, car.getTire(TirePosition.DRIVER_FRONT));
-        Tire passengerTire = car.getTire(TirePosition.PASSENGER_FRONT);
-        TireAssertions.isCopyOf(tire, passengerTire);
+    public void canMountAxle() {
+        Tire driverTire = new Tire(UUID.randomUUID(), "Hoosier R7", 0);
+        Tire passengerTire = new Tire(UUID.randomUUID(), "Hoosier R7", 0);
+
+        car.mountAxle(Axle.FRONT, driverTire, passengerTire, 28);
+
+        MountedTire driverMounted = car.getMountedTire(TirePosition.DRIVER_FRONT);
+        MountedTire passengerMounted = car.getMountedTire(TirePosition.PASSENGER_FRONT);
+
+        assertEquals(driverTire, driverMounted.getTire());
+        assertEquals(passengerTire, passengerMounted.getTire());
+        assertEquals(28, driverMounted.getColdPressure());
+        assertEquals(28, passengerMounted.getColdPressure());
     }
 
     @Test
-    public void canSetRearAxle() {
-        tire.setPressure(25);
-        car.setAxle(Axle.REAR, tire);
-        assertSame(tire, car.getTire(TirePosition.DRIVER_REAR));
-        Tire passengerTire = car.getTire(TirePosition.PASSENGER_REAR);
-        TireAssertions.isCopyOf(tire, passengerTire);
+    public void canUnmountTire() {
+        car.mountTire(TirePosition.DRIVER_FRONT, tire, 28);
+        car.unmountTire(TirePosition.DRIVER_FRONT);
+
+        assertNull(car.getMountedTire(TirePosition.DRIVER_FRONT));
+    }
+
+    @Test
+    public void canSetAxlePressure() {
+        Tire driverTire = new Tire(UUID.randomUUID(), "Hoosier R7", 0);
+        Tire passengerTire = new Tire(UUID.randomUUID(), "Hoosier R7", 0);
+        car.mountAxle(Axle.FRONT, driverTire, passengerTire, 28);
+
+        car.setAxlePressure(Axle.FRONT, 30);
+
+        assertEquals(30, car.getMountedTire(TirePosition.DRIVER_FRONT).getColdPressure());
+        assertEquals(30, car.getMountedTire(TirePosition.PASSENGER_FRONT).getColdPressure());
     }
 }

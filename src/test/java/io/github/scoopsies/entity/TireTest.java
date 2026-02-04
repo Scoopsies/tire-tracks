@@ -1,36 +1,29 @@
 package io.github.scoopsies.entity;
 
-import io.github.scoopsies.TireAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TireTest {
-    String tireName;
     Tire tire;
 
     @BeforeEach
     void setUp() {
-        tireName = "hoosier";
-        tire = new Tire("hoosier");
+        tire = new Tire("Hoosier R7");
     }
 
     @Test
     void canCreateTire() {
-        assertEquals(tireName, tire.getName());
+        assertEquals("Hoosier R7", tire.getCompound());
+        assertEquals(0, tire.getSessionsUsed());
     }
 
     @Test
-    void canSetPressure() {
-        int pressure = 100;
-        tire.setPressure(pressure);
-        assertEquals(pressure, tire.getPressure());
-    }
+    void canTrackSessions() {
+        tire.addSession();
+        assertEquals(1, tire.getSessionsUsed());
 
-    @Test
-    void canCopy() {
-        tire.setPressure(100);
-        Tire copy = tire.copy();
-        TireAssertions.isCopyOf(tire, copy);
+        tire.addSession();
+        assertEquals(2, tire.getSessionsUsed());
     }
 }

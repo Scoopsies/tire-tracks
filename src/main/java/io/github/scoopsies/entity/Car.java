@@ -9,7 +9,7 @@ public class Car {
     private final int year;
     private final String make;
     private final String model;
-    private final Map<TirePosition, Tire> tires = new EnumMap<>(TirePosition.class);
+    private final Map<TirePosition, MountedTire> mountedTires = new EnumMap<>(TirePosition.class);
 
     public Car(String make, String model, int year) {
         this(null, make, model, year);
@@ -38,21 +38,42 @@ public class Car {
         return year;
     }
 
-    public void setTire(TirePosition position, Tire tire) {
-        tires.put(position, tire);
+    public void mountTire(TirePosition position, Tire tire, int coldPressure) {
+        mountedTires.put(position, new MountedTire(tire, coldPressure));
     }
 
-    public Tire getTire(TirePosition position) {
-        return tires.get(position);
-    }
-
-    public void setAxle(Axle axle, Tire tire) {
+    public void mountAxle(Axle axle, Tire driverSide, Tire passengerSide, int coldPressure) {
         if (axle == Axle.FRONT) {
-            setTire(TirePosition.DRIVER_FRONT, tire);
-            setTire(TirePosition.PASSENGER_FRONT, tire.copy());
+            mountTire(TirePosition.DRIVER_FRONT, driverSide, coldPressure);
+            mountTire(TirePosition.PASSENGER_FRONT, passengerSide, coldPressure);
         } else {
-            setTire(TirePosition.DRIVER_REAR, tire);
-            setTire(TirePosition.PASSENGER_REAR, tire.copy());
+            mountTire(TirePosition.DRIVER_REAR, driverSide, coldPressure);
+            mountTire(TirePosition.PASSENGER_REAR, passengerSide, coldPressure);
+        }
+    }
+
+    public MountedTire getMountedTire(TirePosition position) {
+        return mountedTires.get(position);
+    }
+
+    public void unmountTire(TirePosition position) {
+        mountedTires.remove(position);
+    }
+
+    public void setAxlePressure(Axle axle, int coldPressure) {
+        if (axle == Axle.FRONT) {
+            setPressureIfMounted(TirePosition.DRIVER_FRONT, coldPressure);
+            setPressureIfMounted(TirePosition.PASSENGER_FRONT, coldPressure);
+        } else {
+            setPressureIfMounted(TirePosition.DRIVER_REAR, coldPressure);
+            setPressureIfMounted(TirePosition.PASSENGER_REAR, coldPressure);
+        }
+    }
+
+    private void setPressureIfMounted(TirePosition position, int coldPressure) {
+        MountedTire mounted = mountedTires.get(position);
+        if (mounted != null) {
+            mounted.setColdPressure(coldPressure);
         }
     }
 }

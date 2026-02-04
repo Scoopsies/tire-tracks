@@ -1,28 +1,35 @@
 package io.github.scoopsies.entity;
 
+import java.util.UUID;
+
 public class Tire {
-    private final String name;
-    private int pressure;
+    private final UUID id;
+    private final String compound;
+    private int sessionsUsed;
 
-    public Tire(String name) {
-        this.name = name;
+    public Tire(String compound) {
+        this(null, compound, 0);
     }
 
-    public String getName() {
-        return name;
+    public Tire(UUID id, String compound, int sessionsUsed) {
+        this.id = id;
+        this.compound = compound;
+        this.sessionsUsed = sessionsUsed;
     }
 
-    public void setPressure(int pressure) {
-        this.pressure = pressure;
+    public UUID getId() {
+        return id;
     }
 
-    public int getPressure() {
-        return pressure;
+    public String getCompound() {
+        return compound;
     }
 
-    public Tire copy() {
-        Tire copy = new Tire(this.name);
-        copy.setPressure(this.pressure);
-        return copy;
+    public int getSessionsUsed() {
+        return sessionsUsed;
+    }
+
+    public void addSession() {
+        sessionsUsed++;
     }
 }
